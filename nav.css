@@ -1,0 +1,202 @@
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background-color: white;
+    /*margin: 0px ;*/
+    justify-content: space-between;
+    position: fixed;
+    font-size: 24px;
+    width: 100%;
+    z-index: 10;
+}
+
+.navbar .container-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 40px;
+    padding: 0px 40px;
+    font-family: 'Lilita One';
+    font-style: normal;
+    font-weight: 400;
+    list-style: none;
+    margin: 0;
+}
+
+.logo {
+    height: 100px;
+    padding: 0px 40px;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+.nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 40px;
+    padding: 0px 40px;
+    font-family: 'Lilita One';
+    font-style: normal;
+    font-weight: 400;
+}
+
+.nav-item {
+    list-style: none;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #134FAA;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    transform: translateY(-2px);
+    opacity: 0.8;
+    color: #134FAA;
+}
+
+.navbar-toggler {
+    border: none;
+    padding: 8px 12px;
+    margin-right: 20px;
+    display: none;
+    background-color: transparent;
+    cursor: pointer;
+    z-index: 1001;
+    position: relative;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.navbar-toggler:focus-visible {
+    outline: 2px solid #134FAA;
+    outline-offset: 2px;
+}
+
+.navbar-toggler:active,
+.navbar-toggler:hover {
+    opacity: 0.8;
+}
+
+.navbar-toggler-icon {
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: middle;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(19, 79, 170, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100%;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #134FAA;
+    left: 0;
+    bottom: 0;
+    transition: 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-item {
+    text-align: end;
+    list-style: none;
+    margin: 0 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #134FAA;
+    position: relative;
+}
+
+@media (max-width: 991px) {
+    .navbar-toggler {
+        display: block !important;
+        order: 2;
+        pointer-events: auto !important;
+        touch-action: manipulation;
+    }
+
+    .navbar-brand {
+        order: 1;
+    }
+
+    .navbar-collapse {
+        flex-basis: 100%;
+        flex-grow: 1;
+        align-items: center;
+        width: 100%;
+        order: 3;
+    }
+
+    .navbar-collapse.collapse:not(.show) {
+        display: none !important;
+    }
+
+    .navbar-collapse.collapse.show {
+        display: block !important;
+    }
+
+    .navbar-collapse.collapse.show .navbar-nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navbar-collapse.collapsing {
+        height: 0;
+        overflow: hidden;
+        transition: height 0.35s ease;
+        display: block;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        background-color: white;
+        width: 100%;
+        margin: 0;
+    }
+
+    .logo {
+        height: 80px;
+        padding: 0px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo {
+        height: 60px;
+        padding: 0px 15px;
+    }
+
+    .navbar-nav {
+        font-size: 20px;
+    }
+}

@@ -1,0 +1,438 @@
+ @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+ @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;1,700&display=swap');
+
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+ .footer {
+     background-color: #134FAA;
+     color: white;
+     margin-top: 0;
+     padding-bottom: 10px !important;
+ }
+
+ .footer .row {
+     padding-left: 200px;
+     padding-right: 50px;
+ }
+
+ .footer-content {
+     display: flex;
+     justify-content: space-around;
+     flex-wrap: wrap;
+     margin-bottom: 20px;
+ }
+
+ .footer-col {
+     text-align: left;
+     max-width: 350px;
+     min-width: 200px;
+     padding-left: 0;
+     padding-right: 0;
+ }
+
+ .footer-col h3 {
+     font-family: 'Lilita One';
+     font-style: normal;
+     font-weight: 400;
+     font-size: 32px;
+     margin-bottom: 10px;
+ }
+
+ .footer-col p {
+     color: white;
+     font-family: 'Nunito';
+     font-style: normal;
+     font-weight: 500;
+     font-size: 24px;
+     margin-bottom: 5px;
+     word-wrap: break-word;
+     white-space: normal;
+ }
+
+ .footer-col a {
+     color: white;
+     text-decoration: none;
+     font-family: 'Nunito';
+     font-style: normal;
+     font-weight: 500;
+     font-size: 24px;
+ }
+
+ .footer-col a:hover {
+     text-decoration: underline;
+ }
+
+ .footer-line {
+     margin: 40px 70px 20px;
+     border: 1px solid #FFFFFF;
+ }
+
+ .footer-bottom {
+     text-align: center;
+     font-family: 'Source Serif 4';
+     font-style: normal;
+     font-weight: 600;
+     font-size: 24px;
+     color: rgba(255, 255, 255, 0.7);
+     margin-bottom: 20px;
+ }
+
+ .footer .container {
+     padding-bottom: 0;
+ }
+
+ /* Mobile footer adjustments */
+@media (max-width: 991px) {
+    .footer .row {
+        padding-left: 40px !important;
+        padding-right: 0px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .footer .row {
+        padding-left: 40px !important;
+        padding-right: 0px !important;
+    }
+    
+}
+
+.text-overlay {
+    position: relative;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: -3px -3px 0 #000,
+        3px -3px 0 #000,
+        -3px 3px 0 #000,
+        3px 3px 0 #000;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.6s forwards;
+    white-space: nowrap;
+    pointer-events: none;
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 991px) {
+    .text-overlay {
+        font-size: 32px;
+        white-space: normal;
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .text-overlay {
+        font-size: 20px;
+        white-space: normal;
+        padding: 0 15px;
+    }
+}
+
+.top-image-container {
+    position: relative;
+    margin-top: 100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    justify-items: center;
+    align-items: center;
+}
+
+.Top {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 0;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.2s forwards;
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 1;
+}
+
+@media (max-width: 991px) {
+    .top-image-container {
+        margin-top: 80px;
+    }
+}
+
+@media (max-width: 576px) {
+    .top-image-container {
+        margin-top: 60px;
+    }
+}
+
+
+.promotions {
+    background-color: #BDD7FF;
+    padding: 60px 100px;
+    padding-top: 60px;
+}
+
+@media (max-width: 991px) {
+    .promotions {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .promotions {
+        padding-top: 30px;
+    }
+}
+
+.blue {
+    background-color: #BDD7FF;
+    min-height: 2050px;
+    padding: 60px 100px;
+    padding-top: 160px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+    .blue {
+        padding-top: 140px;
+        padding-bottom: 100px;
+    }
+}
+
+@media (max-width: 576px) {
+    .blue {
+        padding-top: 120px;
+        padding-bottom: 100px;
+    }
+}
+
+.img-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.img-row .left {
+    max-width: 45%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    animation: slideInLeft 0.8s ease-out 0.3s forwards;
+}
+
+.img-row .right {
+    max-width: 45%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    animation: slideInRight 0.8s ease-out 0.5s forwards;
+}
+
+ .promo-title {
+     text-align: center;
+     font-size: 50px;
+     margin-bottom: 50px;
+     color: #FFFFFF;
+     font-weight: bold;
+     font-family: 'Lilita One';
+     text-shadow: -3px -3px 0 #000,
+         3px -3px 0 #000,
+         -3px 3px 0 #000,
+         3px 3px 0 #000;
+     opacity: 0;
+     animation: fadeInUp 0.8s ease-out 0.3s forwards;
+ }
+
+ .promo-item {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 40px;
+     align-items: center;
+     margin-bottom: 60px;
+     opacity: 0;
+     animation: fadeInUp 0.8s ease-out forwards;
+ }
+
+ .promo-item:nth-child(1) {
+     animation-delay: 0.5s;
+ }
+
+ .promo-item.reverse {
+     animation-delay: 0.8s;
+ }
+
+ .promo-item img {
+     width: 100%;
+     border-radius: 25px;
+ }
+
+ .promo-text h3 {
+     font-family: 'Nunito';
+     font-size: 40px;
+     margin-bottom: 10px;
+     font-weight: 800;
+ }
+
+ .promo-text p {
+     line-height: 1.6;
+     color: #000000;
+     font-size: 28px;
+     font-family: 'Nunito';
+     font-style: normal;
+     font-weight: 400;
+ }
+
+ /* 第二 */
+ .promo-item.reverse {
+     direction: rtl;
+ }
+
+ .promo-item.reverse .promo-text {
+     direction: ltr;
+ }
+
+ /* special */
+
+.special-title {
+    text-align: center;
+    font-size: 60px;
+    font-weight: 1000px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    margin-top: 40px;
+    font-family: 'Lilita One';
+    text-shadow: -3px -3px 0 #134FAA,
+        3px -3px 0 #134FAA,
+        -3px 3px 0 #134FAA,
+        3px 3px 0 #134FAA;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.7s forwards;
+}
+
+.special-subtitle {
+    text-align: center;
+    font-size: 30px;
+    color: #1e4fa1;
+    margin-bottom: 40px;
+    font-style: normal;
+    font-family: 'Nunito';
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.9s forwards;
+}
+
+ .special-list {
+     width: 100%;
+     margin: 20px;
+ }
+
+.special-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border-top: 2px solid #4a7bd0;
+    padding: 50px 50px;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.special-item:nth-child(1) {
+    animation-delay: 1.1s;
+}
+
+.special-item:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+.special-item:nth-child(3) {
+    animation-delay: 1.5s;
+}
+
+ .special-text h3 {
+     margin: 0;
+     font-size: 30px;
+     font-family: 'Lilita One';
+     color: #134FAA;
+ }
+
+ .price {
+     font-weight: bold;
+     margin: 8px 0;
+     font-size: 21px;
+     color: #134FAA;
+ }
+
+ .desc {
+     line-height: 1.6;
+     font-size: 23px;
+     font-family: 'Nunito';
+     color: #134FAA;
+ }
+

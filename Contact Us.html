@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Contact Us</title>
+    <link rel="icon" type="image/png" href="Image/logo.webp">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Animations for content */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Main content wrapper */
+        .main-content {
+            padding-top: 100px;
+            /* Account for fixed navbar */
+        }
+
+        .contact-bg {
+            width: 100%;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: block;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Contact info section */
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 100px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 80px;
+        }
+
+        .contact-info {
+            flex: 1;
+            max-width: 700px;
+        }
+
+        .title {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 48px;
+            line-height: 55px;
+            color: #134FAA;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-left: -20px;
+            margin-bottom: 10px;
+            gap: 10px;
+            opacity: 0;
+            animation: slideInLeft 0.6s ease-out forwards;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:nth-child(1) {
+            animation-delay: 0.6s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-item img {
+            flex-shrink: 0;
+        }
+
+        .location {
+            width: 72px;
+            height: 72px;
+        }
+
+        .location-p {
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 0.9;
+            color: #134FAA;
+            margin: 0;
+        }
+
+        .phone {
+            width: 85.11px;
+            height: 85.11px;
+            transform: rotate(-27.83deg);
+        }
+
+        .phone-p {
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 0.9;
+            color: #134FAA;
+            margin: 0;
+        }
+
+        .email {
+            width: 80px;
+            height: 80px;
+        }
+
+        .email-p {
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 0.9;
+            text-decoration-line: underline;
+            color: #134FAA;
+            margin: 0;
+        }
+
+        .time {
+            width: 82px;
+            height: 82px;
+        }
+
+        .time-p {
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 0.9;
+            color: #134FAA;
+            margin: 0;
+        }
+
+        .map-container {
+            width: 390px;
+            height: 390px;
+            flex-shrink: 0;
+            margin-top: 50px;
+            opacity: 0;
+            animation: slideInRight 0.6s ease-out forwards;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Form section */
+        .form-section {
+            background-color: #7DB0FF;
+            padding: 100px 0 150px;
+            margin-top: 30px;
+        }
+
+        .send {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 40px;
+            line-height: 46px;
+            color: #134FAA;
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .contact-form {
+            width: 600px;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        /* Responsive design - only for navbar */
+        .form-group {
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .form-group:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            transform: scale(1.02);
+            box-shadow: 0 4px 8px rgba(19, 79, 170, 0.2);
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 900;
+            font-size: 24px;
+            color: #134FAA;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #134FAA;
+            border-radius: 50px;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 20px;
+            color: #134FAA;
+            background-color: #BDD7FF;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #7DB0FF;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 65px;
+            line-height: 20px;
+        }
+
+        .submit-btn {
+            width: 270px;
+            padding: 10px;
+            background-color: #134FAA;
+            color: white;
+            border: 3px solid transparent;
+            border-radius: 50px;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 900;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 54px auto 0;
+            box-sizing: border-box;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.8s forwards;
+        }
+
+        .submit-btn:hover {
+            background-color: #BDD7FF;
+            color: #134FAA;
+            border: 3px solid #134FAA;
+        }
+
+        .footer {
+            background-color: #134FAA;
+            color: white;
+            margin-top: 0;
+            padding-bottom: 10px !important;
+        }
+
+        .footer .row {
+            padding-left: 200px;
+            padding-right: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-col {
+            text-align: left;
+            max-width: 350px;
+            min-width: 200px;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .footer-col h3 {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col p {
+            color: white;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+            margin-bottom: 5px;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-line {
+            margin: 40px 70px 20px;
+            border: 1px solid #FFFFFF;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-family: 'Source Serif 4';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .footer .container {
+            padding-bottom: 0;
+        }
+
+        /* Mobile footer adjustments */
+        @media (max-width: 991px) {
+            .footer .row {
+                padding-left: 40px !important;
+                padding-right: 0px !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .footer .row {
+                padding-left: 40px !important;
+                padding-right: 0px !important;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img class="logo" src="Image/logo.webp" alt="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="About Us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="What's New.html">What's New</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Blog.html">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact Us.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="main-content">
+        <img class="contact-bg" src="Image/contact.bg.png" alt="contact.bg">
+        <section class="contact-section">
+            <div class="contact-info">
+                <h1 class="title">Contact Us</h1>
+
+                <div class="contact-item">
+                    <img class="location" src="Image/location.webp" alt="location">
+                    <p class="location-p">Jalan Genting Kelang, Setapak,
+                        53300 Kuala Lumpur,
+                        Malaysia.
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <img class="phone" src="Image/phone.webp" alt="phone">
+                    <p class="phone-p">+60 10-234 5678</p>
+                </div>
+
+                <div class="contact-item">
+                    <img class="email" src="Image/email.webp" alt="email">
+                    <p class="email-p">info@raindesserts.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <img class="time" src="Image/time.webp" alt="time">
+                    <p class="time-p">Mon - Sun: 10am - 10pm</p>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.537812173365!2d101.72398217473061!3d3.2152551967599208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc3843bfb6a031%3A0x2dc5e067aae3ab84!2sTunku%20Abdul%20Rahman%20University%20of%20Management%20and%20Technology%20(TAR%20UMT)!5e0!3m2!1sen!2smy!4v1766324030963!5m2!1sen!2smy"
+                    allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </section>
+        <section class="form-section">
+            <h1 class="send">Send us a Message</h1>
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactno">Contact No.</label>
+                    <input type="contactno" id="contactno" name="contactno" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </section>
+    </div>
+    <!-- footer -->
+    <div class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="footer-col">
+                        <h3>Information</h3>
+                        <p><a href="What's New.html">What's New</a></p>
+                        <p><a href="Menu.html">Menu</a></p>
+                        <p><a href="Blog.html">Blog</a></p>
+                    </div>
+                    <div class="footer-col" style="margin-top: 20px;">
+                        <h3>Company</h3>
+                        <p><a href="About Us.html">About Us</a></p>
+                        <p><a href="Contact Us.html">Contact Us</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="footer-col">
+                        <h3>Contact Us</h3>
+                        <p>Jalan Genting Kelang, Setapak,</p>
+                        <p>53300 Kuala Lumpur,</p>
+                        <p>Malaysia.</p>
+                        <p>+60 10-234 5678</p>
+                        <p>info@raindesserts.com</p>
+                        <p>Mon - Sun: 10am - 10pm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-line"></div>
+        <div class="footer-bottom">
+            Web Design by Tamaraw Gang
+        </div>
+    </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+    <link rel="icon" type="image/png" href="Image/logo.webp">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            z-index: 3;
+        }
+
+        /* Animations for content */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Main content wrapper */
+        .main-content {
+            padding-top: 100px;
+            /* Account for fixed navbar */
+        }
+
+        /* Blog section */
+        .blog-section {
+            padding: 80px 160px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .blog-title {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 48px;
+            line-height: 55px;
+            color: #134FAA;
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .blog-container {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .blog-card {
+            display: flex;
+            gap: 0;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            animation: slideInLeft 0.8s ease-out forwards;
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .blog-card:nth-child(2) {
+            animation: slideInRight 0.8s ease-out forwards;
+            animation-delay: 0.4s;
+        }
+
+        .blog-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .blog-image {
+            width: 290px;
+            height: 290px;
+            border-radius: 20px;
+            object-fit: cover;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .blog-card:not(.reverse) .blog-image {
+            margin-right: -145px;
+        }
+
+        .blog-card.reverse .blog-image {
+            margin-left: -145px;
+        }
+
+        .blog-content {
+            width: 50%;
+            height: 326px;
+            background-color: #BDD7FF;
+            border-radius: 20px;
+            padding: 40px;
+            padding-left: 185px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-left: 0;
+        }
+
+        .blog-card.reverse .blog-content {
+            padding-left: 40px;
+            padding-right: 185px;
+        }
+
+        .blog-heading {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 36px;
+            color: #134FAA;
+            margin-bottom: 30px;
+        }
+
+        .read-more {
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 24px;
+            color: #134FAA;
+            background-color: #BDD7FF;
+            border: 3px solid #134FAA;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            width: fit-content;
+            transition: all 0.3s;
+        }
+
+        .read-more:hover {
+            background-color: #134FAA;
+            color: #BDD7FF;
+        }
+
+        /* Responsive design - only for navbar */
+        .footer {
+            background-color: #134FAA;
+            color: white;
+            margin-top: 50px;
+            padding-bottom: 10px !important;
+        }
+
+        .footer .row {
+            padding-left: 200px;
+            padding-right: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-col {
+            text-align: left;
+            max-width: 350px;
+            min-width: 200px;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .footer-col h3 {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col p {
+            color: white;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+            margin-bottom: 5px;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-line {
+            margin: 40px 70px 20px;
+            border: 1px solid #FFFFFF;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-family: 'Source Serif 4';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .footer .container {
+            padding-bottom: 0;
+        }
+
+        /* Mobile and Tablet adjustments (up to 991px) */
+        @media (max-width: 991px) {
+            .footer .row {
+                padding-left: 40px !important;
+                padding-right: 0px !important;
+            }
+
+            /* Mobile blog section adjustments */
+            .blog-section {
+                padding: 40px 20px 60px !important;
+                max-width: 100% !important;
+            }
+
+            .blog-title {
+                font-size: 36px;
+                margin-bottom: 40px;
+            }
+
+            .blog-container {
+                gap: 40px;
+            }
+
+            /* Make all blog cards have same layout (image left, content right) */
+            .blog-card {
+                flex-direction: row !important;
+            }
+
+            .blog-card.reverse {
+                flex-direction: row !important;
+            }
+
+            /* Image positioning for mobile/tablet - image on top */
+            .blog-card .blog-image {
+                margin-right: 0 !important;
+                margin-left: 0 !important;
+                width: 150px;
+                height: 150px;
+                position: relative;
+                z-index: 2;
+            }
+
+            /* Adjust content box for mobile/tablet - extends to middle of image */
+            .blog-content {
+                width: calc(100% - 75px);
+                height: auto;
+                min-height: 150px;
+                padding: 20px !important;
+                padding-left: 80px !important;
+                padding-right: 20px !important;
+                margin-left: -75px;
+                position: relative;
+                z-index: 1;
+            }
+
+            .blog-card.reverse .blog-content {
+                padding-left: 80px !important;
+                padding-right: 20px !important;
+                margin-left: -75px;
+            }
+
+            .blog-heading {
+                font-size: 24px;
+                margin-bottom: 15px;
+            }
+
+            .read-more {
+                font-size: 18px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img class="logo" src="Image/logo.webp" alt="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="About Us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="What's New.html">What's New</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Blog.html">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact Us.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <section class="blog-section">
+            <h1 class="blog-title">Our Blog</h1>
+            <div class="blog-container">
+                <div class="blog-card">
+                    <img src="Image/blog1.png" alt="Blog Post 1" class="blog-image">
+                    <div class="blog-content">
+                        <h2 class="blog-heading">The Story Behind Our Strawberry Santa Cupcake</h2>
+                        <a href="Strawberry Santa Cupcake.html" class="read-more">Read More</a>
+                    </div>
+                </div>
+
+                <div class="blog-card reverse">
+                    <img src="Image/blog2.png" alt="Blog Post 2" class="blog-image">
+                    <div class="blog-content">
+                        <h2 class="blog-heading">Why Seasonal Desserts Taste Extra Special</h2>
+                        <a href="Seasonal Desserts.html" class="read-more">Read More</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <img src="Image/blog3.png" alt="Blog Post 3" class="blog-image">
+                    <div class="blog-content">
+                        <h2 class="blog-heading">How RAIN Desserts Are Designed to Comfort Your Mood</h2>
+                        <a href="Rain Desserts.html" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- footer -->
+    <div class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="footer-col">
+                        <h3>Information</h3>
+                        <p><a href="What's New.html">What's New</a></p>
+                        <p><a href="Menu.html">Menu</a></p>
+                        <p><a href="Blog.html">Blog</a></p>
+                    </div>
+                    <div class="footer-col" style="margin-top: 20px;">
+                        <h3>Company</h3>
+                        <p><a href="About Us.html">About Us</a></p>
+                        <p><a href="Contact Us.html">Contact Us</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="footer-col">
+                        <h3>Contact Us</h3>
+                        <p>Jalan Genting Kelang, Setapak,</p>
+                        <p>53300 Kuala Lumpur,</p>
+                        <p>Malaysia.</p>
+                        <p>+60 10-234 5678</p>
+                        <p>info@raindesserts.com</p>
+                        <p>Mon - Sun: 10am - 10pm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-line"></div>
+        <div class="footer-bottom">
+            Web Design by Tamaraw Gang
+        </div>
+    </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

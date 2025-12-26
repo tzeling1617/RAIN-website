@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>How RAIN Desserts Are Designed to Comfort Your Mood</title>
+    <link rel="icon" type="image/png" href="Image/logo.webp">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Main content area */
+        .main-content {
+            margin-top: 100px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Header section with light blue background */
+        .header-section {
+            background-color: #BDD7FF;
+            padding-left: 150px;
+            padding-right: 150px;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 100px;
+        }
+
+        .header-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header-date {
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+            color: #134FAA;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .header-title {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 48px;
+            color: #134FAA;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            width: 670px;
+        }
+
+        .header-image {
+            flex: 1;
+            text-align: right;
+            display: flex;
+            align-items: stretch;
+            justify-content: flex-end;
+        }
+
+        .header-image img {
+            width: 380px;
+            height: 380px;
+            object-fit: cover;
+            animation: slideInRight 1s ease-out 0.4s both;
+            transition: transform 0.3s ease;
+        }
+
+        /* Content section with white background */
+        .content-section {
+            background-color: white;
+            padding-top: 100px;
+            padding-bottom: 100px;
+            padding-left: 150px;
+            padding-right: 150px;
+            margin: 0 0 40px 0;
+        }
+
+        .content-divider {
+            border: none;
+            border-top: 2px solid #134FAA;
+        }
+
+        .content-text {
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 24px;
+            color: black;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .content-text:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .content-text:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .content-text:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .content-text:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        .content-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive design - only for navbar */
+        .footer {
+            background-color: #134FAA;
+            color: white;
+            margin-top: 0;
+            padding-bottom: 10px !important;
+        }
+
+        .footer .row {
+            padding-left: 200px;
+            padding-right: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-col {
+            text-align: left;
+            max-width: 350px;
+            min-width: 200px;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .footer-col h3 {
+            font-family: 'Lilita One';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col p {
+            color: white;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+            margin-bottom: 5px;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Nunito';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-line {
+            margin: 40px 70px 20px;
+            border: 1px solid #FFFFFF;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-family: 'Source Serif 4';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .footer .container {
+            padding-bottom: 0;
+        }
+
+        /* Tablet adjustments */
+        @media (max-width: 991px) {
+            .header-title {
+                font-size: 36px;
+                width: 100%;
+            }
+
+            .header-date {
+                font-size: 20px;
+            }
+
+            .header-section {
+                padding-left: 50px;
+                padding-right: 50px;
+                gap: 50px;
+            }
+
+            .content-section {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+
+            .footer .row {
+                padding-left: 40px !important;
+                padding-right: 0px !important;
+            }
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 767px) {
+            .header-title {
+                font-size: 28px;
+                width: 100%;
+            }
+
+            .header-date {
+                font-size: 18px;
+            }
+
+            .header-section {
+                padding-left: 20px;
+                padding-right: 20px;
+                gap: 30px;
+                flex-direction: column;
+            }
+
+            .header-image img {
+                width: 100%;
+                height: auto;
+                max-width: 300px;
+            }
+
+            .content-section {
+                padding-top: 50px;
+                padding-bottom: 50px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .content-text {
+                font-size: 18px;
+            }
+
+            .footer .row {
+                padding-left: 40px !important;
+                padding-right: 0px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img class="logo" src="Image/logo.webp" alt="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="About Us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="What's New.html">What's New</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Blog.html">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact Us.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-text">
+                <div class="header-date">20 May 2025</div>
+                <h1 class="header-title">How RAIN Desserts Are Designed to Comfort Your Mood</h1>
+            </div>
+            <div class="header-image">
+                <img src="Image/blog3.png" alt="RAIN Desserts">
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content-section">
+            <p class="content-text">•Desserts are designed to help people feel better during stressful or unhappy
+                moments.</p>
+            <p class="content-text">•Soft textures and gentle flavours are used to create a soothing eating experience.
+            </p>
+            <p class="content-text">•Visual design focuses on calmness colours and seasonal themes.</p>
+            <p class="content-text">•We believes that simple sweetness can give people strength and comfort.</p>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="footer-col">
+                        <h3>Information</h3>
+                        <p><a href="What's New.html">What's New</a></p>
+                        <p><a href="Menu.html">Menu</a></p>
+                        <p><a href="Blog.html">Blog</a></p>
+                    </div>
+                    <div class="footer-col" style="margin-top: 20px;">
+                        <h3>Company</h3>
+                        <p><a href="About Us.html">About Us</a></p>
+                        <p><a href="Contact Us.html">Contact Us</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="footer-col">
+                        <h3>Contact Us</h3>
+                        <p>Jalan Genting Kelang, Setapak,</p>
+                        <p>53300 Kuala Lumpur,</p>
+                        <p>Malaysia.</p>
+                        <p>+60 10-234 5678</p>
+                        <p>info@raindesserts.com</p>
+                        <p>Mon - Sun: 10am - 10pm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-line"></div>
+        <div class="footer-bottom">
+            Web Design by Tamaraw Gang
+        </div>
+    </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
